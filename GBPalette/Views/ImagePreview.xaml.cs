@@ -1,4 +1,5 @@
 ﻿using GBPalette.Utils;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -11,6 +12,15 @@ namespace GBPalette.Views
     /// </summary>
     public partial class ImagePreview : UserControl
     {
+        public ObservableCollection<Color> Palette
+        {
+            get { return (ObservableCollection<Color>)GetValue(PaletteProperty); }
+            set { SetValue(PaletteProperty, value); }
+        }
+
+        public static readonly DependencyProperty PaletteProperty =
+            DependencyProperty.Register(nameof(Palette), typeof(ObservableCollection<Color>), typeof(ImagePreview), new PropertyMetadata(new ObservableCollection<Color>()));
+
         public BitmapSource BitmapSource
         {
             get { return (BitmapSource)GetValue(BitmapSourceProperty); }
@@ -60,6 +70,12 @@ namespace GBPalette.Views
             else
             {
                 imagePreview.FinalizedBitmap = source;
+            }
+            
+            imagePreview.Palette.Clear();
+            foreach (Color color in source.Palette.Colors)
+            {
+                imagePreview.Palette.Add(color);
             }
         }
 

@@ -23,45 +23,48 @@
         <Grid Width="400">
             <Views:ImagePreview x:Name="ImagePreview"/>
         </Grid>
-        <StackPanel DockPanel.Dock="Right">
-            <GroupBox Header="Hex">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <Label Width="50">Raw:</Label>
-                        <Views:ColorBox x:Name="ColorBox">
-                            <Views:ColorBox.Color>
-                                <MultiBinding Mode="TwoWay" Converter="{StaticResource RGBConverter}">
-                                    <Binding Path="Value" Mode="TwoWay" ElementName="Red"/>
-                                    <Binding Path="Value" Mode="TwoWay" ElementName="Green"/>
-                                    <Binding Path="Value" Mode="TwoWay" ElementName="Blue"/>
-                                </MultiBinding>
-                            </Views:ColorBox.Color>
-                        </Views:ColorBox>
-                        <TextBox x:Name="ColorName" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=ColorBox}"/>
+        <DockPanel DockPanel.Dock="Right">
+            <Views:PaletteBar DockPanel.Dock="Left" Colors="{Binding Palette,ElementName=ImagePreview}"/>
+            <StackPanel>
+                <GroupBox Header="Hex">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Width="50">Raw:</Label>
+                            <Views:ColorBox x:Name="ColorBox">
+                                <Views:ColorBox.Color>
+                                    <MultiBinding Mode="TwoWay" Converter="{StaticResource RGBConverter}">
+                                        <Binding Path="Value" Mode="TwoWay" ElementName="Red"/>
+                                        <Binding Path="Value" Mode="TwoWay" ElementName="Green"/>
+                                        <Binding Path="Value" Mode="TwoWay" ElementName="Blue"/>
+                                    </MultiBinding>
+                                </Views:ColorBox.Color>
+                            </Views:ColorBox>
+                            <TextBox x:Name="ColorName" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=ColorBox}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Width="50">LCD:</Label>
+                            <Views:ColorBox x:Name="LCDColorBox" Color="{Binding Color,ElementName=ColorBox,Converter={StaticResource ColorCorrectionConverter}}"/>
+                            <TextBox x:Name="LCDColorName" IsReadOnly="True" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=LCDColorBox}"/>
+                        </StackPanel>
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <Label Width="50">LCD:</Label>
-                        <Views:ColorBox x:Name="LCDColorBox" Color="{Binding Color,ElementName=ColorBox,Converter={StaticResource ColorCorrectionConverter}}"/>
-                        <TextBox x:Name="LCDColorName" IsReadOnly="True" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=LCDColorBox}"/>
+                </GroupBox>
+                <GroupBox Header="RGB">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Width="21">R:</Label>
+                            <Views:SliderBox x:Name="Red" Value="31"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Width="21">G:</Label>
+                            <Views:SliderBox x:Name="Green" Value="31"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Width="21">B:</Label>
+                            <Views:SliderBox x:Name="Blue" Value="31"/>
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
-            </GroupBox>
-            <GroupBox Header="RGB">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <Label Width="21">R:</Label>
-                        <Views:SliderBox x:Name="Red" Value="31"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <Label Width="21">G:</Label>
-                        <Views:SliderBox x:Name="Green" Value="31"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <Label Width="21">B:</Label>
-                        <Views:SliderBox x:Name="Blue" Value="31"/>
-                    </StackPanel>
-                </StackPanel>
-            </GroupBox>
-        </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </DockPanel>
     </DockPanel>
 </Window>

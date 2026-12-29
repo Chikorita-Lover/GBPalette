@@ -1,0 +1,17 @@
+﻿<UserControl x:Class="GBPalette.Views.PaletteBar"
+             x:Name="Root"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GBPalette.Views"
+             mc:Ignorable="d">
+    <ListView DockPanel.Dock="Left" Width="Auto" ScrollViewer.VerticalScrollBarVisibility="Visible"
+              ItemsSource="{Binding Colors,ElementName=Root}" SelectedIndex="{Binding SelectedIndex,Mode=TwoWay,ElementName=Root}">
+        <ListView.ItemTemplate>
+            <DataTemplate>
+                <local:ColorBox Height="24" Color="{Binding}"/>
+            </DataTemplate>
+        </ListView.ItemTemplate>
+    </ListView>
+</UserControl>
