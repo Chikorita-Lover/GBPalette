@@ -8,42 +8,50 @@
         xmlns:Views="clr-namespace:GBPalette.Views"
         x:Class="GBPalette.MainWindow"
         mc:Ignorable="d"
-        Title="GB Palette" Height="200" Width="300">
+        Title="GB Palette" Height="250" Width="250"
+        ResizeMode="NoResize">
     <Window.Resources>
         <Converters:RGBConverter x:Key="RGBConverter"/>
         <Converters:ColorCorrectionConverter x:Key="ColorCorrectionConverter"/>
     </Window.Resources>
     <StackPanel>
-        <StackPanel Orientation="Horizontal">
-            <Label Width="50">Raw:</Label>
-            <Views:ColorBox x:Name="ColorBox">
-                <Views:ColorBox.Color>
-                    <MultiBinding Mode="TwoWay" Converter="{StaticResource RGBConverter}">
-                        <Binding Path="Value" Mode="TwoWay" ElementName="Red"/>
-                        <Binding Path="Value" Mode="TwoWay" ElementName="Green"/>
-                        <Binding Path="Value" Mode="TwoWay" ElementName="Blue"/>
-                    </MultiBinding>
-                </Views:ColorBox.Color>
-            </Views:ColorBox>
-            <TextBox x:Name="ColorName" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=ColorBox}"/>
-        </StackPanel>
-        <StackPanel Orientation="Horizontal">
-            <Label Width="50">LCD:</Label>
-            <Views:ColorBox x:Name="LCDColorBox" Color="{Binding Color,ElementName=ColorBox,Converter={StaticResource ColorCorrectionConverter}}"/>
-            <TextBox x:Name="LCDColorName" IsReadOnly="True" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=LCDColorBox}"/>
-        </StackPanel>
-        <Separator/>
-        <StackPanel Orientation="Horizontal">
-            <Label Width="21">R:</Label>
-            <Views:SliderBox x:Name="Red" Value="31"/>
-        </StackPanel>
-        <StackPanel Orientation="Horizontal">
-            <Label Width="21">G:</Label>
-            <Views:SliderBox x:Name="Green" Value="31"/>
-        </StackPanel>
-        <StackPanel Orientation="Horizontal">
-            <Label Width="21">B:</Label>
-            <Views:SliderBox x:Name="Blue" Value="31"/>
-        </StackPanel>
+        <GroupBox Header="Hex">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Width="50">Raw:</Label>
+                    <Views:ColorBox x:Name="ColorBox">
+                        <Views:ColorBox.Color>
+                            <MultiBinding Mode="TwoWay" Converter="{StaticResource RGBConverter}">
+                                <Binding Path="Value" Mode="TwoWay" ElementName="Red"/>
+                                <Binding Path="Value" Mode="TwoWay" ElementName="Green"/>
+                                <Binding Path="Value" Mode="TwoWay" ElementName="Blue"/>
+                            </MultiBinding>
+                        </Views:ColorBox.Color>
+                    </Views:ColorBox>
+                    <TextBox x:Name="ColorName" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=ColorBox}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Width="50">LCD:</Label>
+                    <Views:ColorBox x:Name="LCDColorBox" Color="{Binding Color,ElementName=ColorBox,Converter={StaticResource ColorCorrectionConverter}}"/>
+                    <TextBox x:Name="LCDColorName" IsReadOnly="True" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=LCDColorBox}"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Header="RGB">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Width="21">R:</Label>
+                    <Views:SliderBox x:Name="Red" Value="31"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Width="21">G:</Label>
+                    <Views:SliderBox x:Name="Green" Value="31"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Width="21">B:</Label>
+                    <Views:SliderBox x:Name="Blue" Value="31"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
     </StackPanel>
 </Window>

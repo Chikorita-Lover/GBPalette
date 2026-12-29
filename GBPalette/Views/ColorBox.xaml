@@ -6,7 +6,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:GBPalette.Views"
              mc:Ignorable="d">
-    <Border Width="32" Height="24">
+    <Border Width="32" BorderBrush="#ABADB3" BorderThickness="1">
         <Border.Background>
             <SolidColorBrush Color="{Binding Color,ElementName=Root}"/>
         </Border.Background>

@@ -8,6 +8,6 @@
              mc:Ignorable="d">
     <StackPanel Orientation="Horizontal">
         <Slider x:Name="Slider" Minimum="0" Maximum="31" IsSnapToTickEnabled="True" TickFrequency="1" Width="128" Value="{Binding Value,ElementName=Root}"/>
-        <TextBox Width="19" Text="{Binding Value,ElementName=Root}"/>
+        <TextBox Width="19" HorizontalContentAlignment="Right" Text="{Binding Value,ElementName=Root}"/>
     </StackPanel>
 </UserControl>
