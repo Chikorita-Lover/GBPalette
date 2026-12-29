@@ -11,37 +11,39 @@
         Title="GB Palette" Height="200" Width="300">
     <Window.Resources>
         <Converters:RGBConverter x:Key="RGBConverter"/>
+        <Converters:ColorCorrectionConverter x:Key="ColorCorrectionConverter"/>
     </Window.Resources>
     <StackPanel>
         <StackPanel Orientation="Horizontal">
-            <Label>Raw:</Label>
-            <StackPanel>
-                <StackPanel Orientation="Horizontal">
-                    <Views:ColorBox x:Name="ColorBox">
-                        <Views:ColorBox.Color>
-                            <MultiBinding Mode="TwoWay" Converter="{StaticResource RGBConverter}">
-                                <Binding Path="Value" Mode="TwoWay" ElementName="Red"/>
-                                <Binding Path="Value" Mode="TwoWay" ElementName="Green"/>
-                                <Binding Path="Value" Mode="TwoWay" ElementName="Blue"/>
-                            </MultiBinding>
-                        </Views:ColorBox.Color>
-                    </Views:ColorBox>
-                    <TextBox x:Name="ColorName" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=ColorBox}"/>
-                </StackPanel>
-                <Separator/>
-                <StackPanel Orientation="Horizontal">
-                    <Label Width="21">R:</Label>
-                    <Views:SliderBox x:Name="Red" Value="31"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal">
-                    <Label Width="21">G:</Label>
-                    <Views:SliderBox x:Name="Green" Value="31"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal">
-                    <Label Width="21">B:</Label>
-                    <Views:SliderBox x:Name="Blue" Value="31"/>
-                </StackPanel>
-            </StackPanel>
+            <Label Width="50">Raw:</Label>
+            <Views:ColorBox x:Name="ColorBox">
+                <Views:ColorBox.Color>
+                    <MultiBinding Mode="TwoWay" Converter="{StaticResource RGBConverter}">
+                        <Binding Path="Value" Mode="TwoWay" ElementName="Red"/>
+                        <Binding Path="Value" Mode="TwoWay" ElementName="Green"/>
+                        <Binding Path="Value" Mode="TwoWay" ElementName="Blue"/>
+                    </MultiBinding>
+                </Views:ColorBox.Color>
+            </Views:ColorBox>
+            <TextBox x:Name="ColorName" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=ColorBox}"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Label Width="50">LCD:</Label>
+            <Views:ColorBox x:Name="LCDColorBox" Color="{Binding Color,ElementName=ColorBox,Converter={StaticResource ColorCorrectionConverter}}"/>
+            <TextBox x:Name="LCDColorName" IsReadOnly="True" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=LCDColorBox}"/>
+        </StackPanel>
+        <Separator/>
+        <StackPanel Orientation="Horizontal">
+            <Label Width="21">R:</Label>
+            <Views:SliderBox x:Name="Red" Value="31"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Label Width="21">G:</Label>
+            <Views:SliderBox x:Name="Green" Value="31"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Label Width="21">B:</Label>
+            <Views:SliderBox x:Name="Blue" Value="31"/>
         </StackPanel>
     </StackPanel>
 </Window>
