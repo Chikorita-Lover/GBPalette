@@ -6,9 +6,10 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:GBPalette.Views"
              mc:Ignorable="d">
-    <Grid>
+    <DockPanel>
+        <CheckBox DockPanel.Dock="Top" IsChecked="{Binding ApplyColorCorrection,ElementName=Root}">Color Correct</CheckBox>
         <Border Height="{Binding BitmapSource.PixelHeight,ElementName=Root}" Width="{Binding BitmapSource.PixelWidth,ElementName=Root}" BorderBrush="#ABADB3" BorderThickness="1">
-            <Image x:Name="Image" Width="{Binding BitmapSource.PixelWidth,ElementName=Root}" Source="{Binding BitmapSource,ElementName=Root}"/>
+            <Image x:Name="Image" Width="{Binding BitmapSource.PixelWidth,ElementName=Root}" Source="{Binding FinalizedBitmap,ElementName=Root}"/>
         </Border>
-    </Grid>
+    </DockPanel>
 </UserControl>
