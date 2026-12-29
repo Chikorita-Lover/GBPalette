@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="GBPalette.Views.ImagePreview"
+             x:Name="Root"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GBPalette.Views"
+             mc:Ignorable="d">
+    <Grid>
+        <Border Height="{Binding BitmapSource.PixelHeight,ElementName=Root}" Width="{Binding BitmapSource.PixelWidth,ElementName=Root}" BorderBrush="#ABADB3" BorderThickness="1">
+            <Image x:Name="Image" Width="{Binding BitmapSource.PixelWidth,ElementName=Root}" Source="{Binding BitmapSource,ElementName=Root}"/>
+        </Border>
+    </Grid>
+</UserControl>
