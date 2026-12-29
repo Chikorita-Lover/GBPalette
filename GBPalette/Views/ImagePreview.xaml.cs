@@ -47,19 +47,37 @@ namespace GBPalette.Views
         private static void OnBitmapSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             ImagePreview imagePreview = (ImagePreview)d;
+            BitmapSource source = imagePreview.BitmapSource;
+            if (source.Palette == null)
+            {
+                source = ConvertToIndexed(source);
+            }
+
             if (imagePreview.ApplyColorCorrection)
             {
-                imagePreview.FinalizedBitmap = ApplyColorCorrectionToBitmap(imagePreview.BitmapSource);
+                imagePreview.FinalizedBitmap = ApplyColorCorrectionToBitmap(source);
             }
             else
             {
-                imagePreview.FinalizedBitmap = imagePreview.BitmapSource;
+                imagePreview.FinalizedBitmap = source;
             }
+        }
+
+        private static FormatConvertedBitmap ConvertToIndexed(BitmapSource source)
+        {
+            FormatConvertedBitmap convertedBitmap = new();
+            convertedBitmap.BeginInit();
+            convertedBitmap.Source = source;
+            convertedBitmap.DestinationPalette = new BitmapPalette(source, 256);
+            convertedBitmap.DestinationFormat = PixelFormats.Indexed8;
+            convertedBitmap.EndInit();
+
+            return convertedBitmap;
         }
 
         private static BitmapSource ApplyColorCorrectionToBitmap(BitmapSource source)
         {
-            BitmapPalette oldPalette = new(source, 256);
+            BitmapPalette oldPalette = source.Palette;
             List<Color> colors = new(oldPalette.Colors.Count);
             foreach (Color color in oldPalette.Colors)
             {
