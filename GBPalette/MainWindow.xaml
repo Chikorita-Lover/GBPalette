@@ -4,29 +4,42 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GBPalette"
-        xmlns:Views="clr-namespace:GBPalette.Views" x:Class="GBPalette.MainWindow"
+        xmlns:Converters="clr-namespace:GBPalette.Converters"
+        xmlns:Views="clr-namespace:GBPalette.Views"
+        x:Class="GBPalette.MainWindow"
         mc:Ignorable="d"
-        Title="GB Palette" Height="450" Width="800">
+        Title="GB Palette" Height="200" Width="300">
+    <Window.Resources>
+        <Converters:RGBConverter x:Key="RGBConverter"/>
+    </Window.Resources>
     <StackPanel>
         <StackPanel Orientation="Horizontal">
             <Label>Raw:</Label>
             <StackPanel>
                 <StackPanel Orientation="Horizontal">
-                    <Views:ColorBox x:Name="ColorBox" Color="White"/>
-                    <TextBox x:Name="ColorName" Width="100" Text="{Binding Color,ElementName=ColorBox}"/>
+                    <Views:ColorBox x:Name="ColorBox">
+                        <Views:ColorBox.Color>
+                            <MultiBinding Mode="TwoWay" Converter="{StaticResource RGBConverter}">
+                                <Binding Path="Value" Mode="TwoWay" ElementName="Red"/>
+                                <Binding Path="Value" Mode="TwoWay" ElementName="Green"/>
+                                <Binding Path="Value" Mode="TwoWay" ElementName="Blue"/>
+                            </MultiBinding>
+                        </Views:ColorBox.Color>
+                    </Views:ColorBox>
+                    <TextBox x:Name="ColorName" Width="100" Text="{Binding Color,Mode=TwoWay,ElementName=ColorBox}"/>
                 </StackPanel>
                 <Separator/>
                 <StackPanel Orientation="Horizontal">
                     <Label Width="21">R:</Label>
-                    <Views:SliderBox Value="31"/>
+                    <Views:SliderBox x:Name="Red" Value="31"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Width="21">G:</Label>
-                    <Views:SliderBox Value="31"/>
+                    <Views:SliderBox x:Name="Green" Value="31"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Width="21">B:</Label>
-                    <Views:SliderBox Value="31"/>
+                    <Views:SliderBox x:Name="Blue" Value="31"/>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
