@@ -10,9 +10,24 @@
     <StackPanel>
         <StackPanel Orientation="Horizontal">
             <Label>Raw:</Label>
-            <StackPanel Orientation="Horizontal">
-                <Views:ColorBox Color="{Binding Text,ElementName=ColorName}"/>
-                <TextBox x:Name="ColorName" Width="100" Text="#FFFFFF"/>
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Views:ColorBox x:Name="ColorBox" Color="White"/>
+                    <TextBox x:Name="ColorName" Width="100" Text="{Binding Color,ElementName=ColorBox}"/>
+                </StackPanel>
+                <Separator/>
+                <StackPanel Orientation="Horizontal">
+                    <Label Width="21">R:</Label>
+                    <Views:SliderBox Value="31"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Width="21">G:</Label>
+                    <Views:SliderBox Value="31"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Width="21">B:</Label>
+                    <Views:SliderBox Value="31"/>
+                </StackPanel>
             </StackPanel>
         </StackPanel>
     </StackPanel>
