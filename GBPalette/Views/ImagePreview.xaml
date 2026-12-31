@@ -4,12 +4,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:GBPalette.Views"
-             mc:Ignorable="d">
+             xmlns:local="clr-namespace:GBPalette.Views" xmlns:converters="clr-namespace:GBPalette.Converters"
+             mc:Ignorable="d" 
+             d:Height="450" d:Width="400">
     <DockPanel>
         <CheckBox DockPanel.Dock="Top" IsChecked="{Binding ApplyColorCorrection,ElementName=Root}">Color Correct</CheckBox>
-        <Border Height="{Binding BitmapSource.PixelHeight,ElementName=Root}" Width="{Binding BitmapSource.PixelWidth,ElementName=Root}" BorderBrush="#ABADB3" BorderThickness="1">
-            <Image x:Name="Image" Width="{Binding BitmapSource.PixelWidth,ElementName=Root}" Source="{Binding FinalizedBitmap,ElementName=Root}"/>
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem HorizontalAlignment="Right">
+                <Slider Width="80" Minimum="1" Maximum="3" IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding Zoom,ElementName=Root}"/>
+            </StatusBarItem>
+        </StatusBar>
+        <Border Height="{Binding Height,ElementName=Image}" Width="{Binding Width,ElementName=Image}"
+                BorderBrush="#ABADB3" BorderThickness="1">
+            <Image x:Name="Image" Source="{Binding FinalizedBitmap,ElementName=Root}" UseLayoutRounding="True" SnapsToDevicePixels="True" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
         </Border>
     </DockPanel>
 </UserControl>

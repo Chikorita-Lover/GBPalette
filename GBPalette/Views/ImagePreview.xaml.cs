@@ -48,6 +48,15 @@ namespace GBPalette.Views
         public static readonly DependencyProperty FinalizedBitmapProperty =
             DependencyProperty.Register(nameof(FinalizedBitmap), typeof(BitmapSource), typeof(ImagePreview));
 
+        public int Zoom
+        {
+            get { return (int)GetValue(ZoomProperty); }
+            set { SetValue(ZoomProperty, value); }
+        }
+
+        public static readonly DependencyProperty ZoomProperty =
+            DependencyProperty.Register(nameof(Zoom), typeof(int), typeof(ImagePreview), new PropertyMetadata(1, OnScaleChanged));
+
         public ImagePreview()
         {
             InitializeComponent();
@@ -73,6 +82,13 @@ namespace GBPalette.Views
             }
         }
 
+        private void UpdateImageDimensions()
+        {
+            DpiScale dpi = VisualTreeHelper.GetDpi(this);
+            Image.Height = FinalizedBitmap.PixelHeight / dpi.DpiScaleY * Zoom;
+            Image.Width = FinalizedBitmap.PixelWidth / dpi.DpiScaleX * Zoom;
+        }
+
         private void Palette_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Replace)
@@ -92,6 +108,13 @@ namespace GBPalette.Views
         {
             ImagePreview imagePreview = (ImagePreview)d;
             imagePreview.UpdateFinalizedBitmap(true);
+            imagePreview.UpdateImageDimensions();
+        }
+
+        private static void OnScaleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ImagePreview imagePreview = (ImagePreview)d;
+            imagePreview.UpdateImageDimensions();
         }
 
         private static BitmapSource ApplyColorCorrectionToBitmap(BitmapSource source)
