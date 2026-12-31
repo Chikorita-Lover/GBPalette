@@ -5,10 +5,9 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:GBPalette.Views"
-             mc:Ignorable="d">
-    <Border Width="32" BorderBrush="#ABADB3" BorderThickness="1">
-        <Border.Background>
-            <SolidColorBrush Color="{Binding Color,ElementName=Root}"/>
-        </Border.Background>
-    </Border>
+             mc:Ignorable="d"
+             Width="32" BorderBrush="#ABADB3" BorderThickness="1">
+    <UserControl.Background>
+        <SolidColorBrush Color="{Binding Color,ElementName=Root}"/>
+    </UserControl.Background>
 </UserControl>

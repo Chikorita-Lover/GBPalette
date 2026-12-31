@@ -1,5 +1,6 @@
 ﻿using Microsoft.Win32;
 using System.Windows;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
 namespace GBPalette
@@ -23,8 +24,27 @@ namespace GBPalette
 
             if (dialog.ShowDialog() == true)
             {
-                ImagePreview.BitmapSource = new BitmapImage(new(dialog.FileName));
+                BitmapSource source = new BitmapImage(new(dialog.FileName));
+                if (source.Palette == null)
+                {
+                    source = ConvertToIndexed(source);
+                }
+
+                ImagePreview.BitmapSource = source;
+                PaletteBar.ActiveIndex = -1;
             }
+        }
+
+        private static FormatConvertedBitmap ConvertToIndexed(BitmapSource source)
+        {
+            FormatConvertedBitmap convertedBitmap = new();
+            convertedBitmap.BeginInit();
+            convertedBitmap.Source = source;
+            convertedBitmap.DestinationPalette = new BitmapPalette(source, 256);
+            convertedBitmap.DestinationFormat = PixelFormats.Indexed8;
+            convertedBitmap.EndInit();
+
+            return convertedBitmap;
         }
     }
 }

@@ -24,7 +24,15 @@
             <Views:ImagePreview x:Name="ImagePreview"/>
         </Grid>
         <DockPanel DockPanel.Dock="Right">
-            <Views:PaletteBar DockPanel.Dock="Left" Colors="{Binding Palette,ElementName=ImagePreview}"/>
+            <Views:PaletteBar x:Name="PaletteBar" DockPanel.Dock="Left" Colors="{Binding Palette,ElementName=ImagePreview}">
+                <Views:PaletteBar.ActiveColor>
+                    <MultiBinding Mode="TwoWay" Converter="{StaticResource RGBConverter}">
+                        <Binding Path="Value" Mode="TwoWay" ElementName="Red"/>
+                        <Binding Path="Value" Mode="TwoWay" ElementName="Green"/>
+                        <Binding Path="Value" Mode="TwoWay" ElementName="Blue"/>
+                    </MultiBinding>
+                </Views:PaletteBar.ActiveColor>
+            </Views:PaletteBar>
             <StackPanel>
                 <GroupBox Header="Hex">
                     <StackPanel>

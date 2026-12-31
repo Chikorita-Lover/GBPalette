@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
 
@@ -17,19 +18,23 @@ namespace GBPalette.Converters
 
         public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
         {
-            Color color = (Color)value;
+            if (value != null)
+            {
+                Color color = (Color)value;
+                return [From255To31(color.R), From255To31(color.G), From255To31(color.B)];
+            }
 
-            return [From255To31(color.R), From255To31(color.G), From255To31(color.B)];
+            return [DependencyProperty.UnsetValue, DependencyProperty.UnsetValue, DependencyProperty.UnsetValue];
         }
 
         private static byte From31To255(int value)
         {
-            return (byte)(value * 255 / 31);
+            return (byte)MathF.Round(value * 255 / 31);
         }
 
         private static int From255To31(byte value)
         {
-            return (byte)(value * 31 / 255);
+            return (byte)MathF.Round(value * 31 / 255f);
         }
     }
 }

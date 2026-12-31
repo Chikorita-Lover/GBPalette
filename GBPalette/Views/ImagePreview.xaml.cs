@@ -37,7 +37,7 @@ namespace GBPalette.Views
         }
 
         public static readonly DependencyProperty ApplyColorCorrectionProperty =
-            DependencyProperty.Register(nameof(ApplyColorCorrectionToBitmap), typeof(bool), typeof(ImagePreview), new PropertyMetadata(false, OnBitmapSourceChanged));
+            DependencyProperty.Register(nameof(ApplyColorCorrectionToBitmap), typeof(bool), typeof(ImagePreview), new PropertyMetadata(false, OnApplyColorCorrectionChanged));
 
         public BitmapSource FinalizedBitmap
         {
@@ -52,43 +52,46 @@ namespace GBPalette.Views
         {
             InitializeComponent();
             FinalizedBitmap = BitmapSource;
+            Palette.CollectionChanged += Palette_CollectionChanged;
+        }
+
+        private void UpdateFinalizedBitmap(bool updatePalette)
+        {
+            FinalizedBitmap = ApplyColorCorrection ? ApplyColorCorrectionToBitmap(BitmapSource) : BitmapSource;
+
+            if (updatePalette)
+            {
+                try
+                {
+                    Palette.Clear();
+                    foreach (Color color in BitmapSource.Palette.Colors)
+                    {
+                        Palette.Add(color);
+                    }
+                }
+                catch (InvalidOperationException) { }
+            }
+        }
+
+        private void Palette_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Replace)
+            {
+                BitmapSource = CreatePaletteSwap(BitmapSource, new BitmapPalette(Palette));
+                UpdateFinalizedBitmap(false);
+            }
+        }
+
+        private static void OnApplyColorCorrectionChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ImagePreview imagePreview = (ImagePreview)d;
+            imagePreview.UpdateFinalizedBitmap(false);
         }
 
         private static void OnBitmapSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             ImagePreview imagePreview = (ImagePreview)d;
-            BitmapSource source = imagePreview.BitmapSource;
-            if (source.Palette == null)
-            {
-                source = ConvertToIndexed(source);
-            }
-
-            if (imagePreview.ApplyColorCorrection)
-            {
-                imagePreview.FinalizedBitmap = ApplyColorCorrectionToBitmap(source);
-            }
-            else
-            {
-                imagePreview.FinalizedBitmap = source;
-            }
-            
-            imagePreview.Palette.Clear();
-            foreach (Color color in source.Palette.Colors)
-            {
-                imagePreview.Palette.Add(color);
-            }
-        }
-
-        private static FormatConvertedBitmap ConvertToIndexed(BitmapSource source)
-        {
-            FormatConvertedBitmap convertedBitmap = new();
-            convertedBitmap.BeginInit();
-            convertedBitmap.Source = source;
-            convertedBitmap.DestinationPalette = new BitmapPalette(source, 256);
-            convertedBitmap.DestinationFormat = PixelFormats.Indexed8;
-            convertedBitmap.EndInit();
-
-            return convertedBitmap;
+            imagePreview.UpdateFinalizedBitmap(true);
         }
 
         private static BitmapSource ApplyColorCorrectionToBitmap(BitmapSource source)
@@ -100,6 +103,11 @@ namespace GBPalette.Views
                 colors.Add(ColorCorrection.ApplyColorCorrection(color));
             }
 
+            return CreatePaletteSwap(source, new BitmapPalette(colors));
+        }
+
+        private static BitmapSource CreatePaletteSwap(BitmapSource source, BitmapPalette palette)
+        {
             int width = source.PixelWidth;
             int height = source.PixelHeight;
 
@@ -109,7 +117,7 @@ namespace GBPalette.Views
 
             return BitmapSource.Create(
                 width, height, source.DpiX, source.DpiY,
-                source.Format, new BitmapPalette(colors), pixels, stride
+                source.Format, palette, pixels, stride
                 );
         }
     }

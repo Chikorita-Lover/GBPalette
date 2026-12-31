@@ -6,8 +6,13 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:GBPalette.Views"
              mc:Ignorable="d">
-    <ListView DockPanel.Dock="Left" Width="Auto" ScrollViewer.VerticalScrollBarVisibility="Visible"
-              ItemsSource="{Binding Colors,ElementName=Root}" SelectedIndex="{Binding SelectedIndex,Mode=TwoWay,ElementName=Root}">
+    <UserControl.Resources>
+        <Style x:Key="ItemStyle" TargetType="ListViewItem">
+            <EventSetter Event="MouseDoubleClick" Handler="ListViewItem_MouseDoubleClick"/>
+        </Style>
+    </UserControl.Resources>
+    <ListView x:Name="ListView" DockPanel.Dock="Left" Width="Auto" ScrollViewer.VerticalScrollBarVisibility="Visible" SelectionMode="Single"
+              ItemsSource="{Binding Colors,ElementName=Root}" ItemContainerStyle="{StaticResource ItemStyle}">
         <ListView.ItemTemplate>
             <DataTemplate>
                 <local:ColorBox Height="24" Color="{Binding}"/>
