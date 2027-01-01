@@ -13,11 +13,14 @@
     <Window.Resources>
         <Converters:RGBConverter x:Key="RGBConverter"/>
         <Converters:ColorCorrectionConverter x:Key="ColorCorrectionConverter"/>
+        <Converters:NonNullConverter x:Key="NonNullConverter"/>
     </Window.Resources>
     <DockPanel>
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="_File">
                 <MenuItem Header="Import Image..." Click="ImportImageButton_Click"/>
+                <Separator/>
+                <MenuItem Header="Export Image..." Click="ExportImageButton_Click" IsEnabled="{Binding BitmapSource,ElementName=ImagePreview,Converter={StaticResource NonNullConverter}}"/>
             </MenuItem>
         </Menu>
         <Grid Width="400">
