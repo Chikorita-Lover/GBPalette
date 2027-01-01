@@ -1,5 +1,6 @@
 ﻿using Microsoft.Win32;
 using System.IO;
+using System.Text;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -11,6 +12,15 @@ namespace GBPalette
     /// </summary>
     public partial class MainWindow : Window
     {
+        private static readonly Dictionary<string, string> AllowedFileExtensions = new()
+        {
+            { "PNG", "*.png" },
+            { "JPEG", "*.jpg; *.jpeg; *.jpe; *.jfif; *.exif" },
+            { "TIFF", "*.tiff; *.tif" },
+            { "GIF", "*.gif" },
+            { "BMP", "*.bmp; *.dib; *.rle" }
+        };
+
         public MainWindow()
         {
             InitializeComponent();
@@ -20,7 +30,7 @@ namespace GBPalette
         {
             OpenFileDialog dialog = new()
             {
-                Filter = "PNG (*.png)|*.png|BMP (*.bmp; *.dib; *.rle)|*.bmp;*.dib;*.rle"
+                Filter = CreateDialogFilter()
             };
 
             if (dialog.ShowDialog() == true)
@@ -47,14 +57,14 @@ namespace GBPalette
         {
             SaveFileDialog dialog = new()
             {
-                Filter = "PNG (*.png)|*.png"
+                Filter = CreateDialogFilter()
             };
 
             if (dialog.ShowDialog() == true)
             {
                 using (FileStream stream = new(dialog.FileName, FileMode.Create))
                 {
-                    BitmapEncoder encoder = new PngBitmapEncoder();
+                    BitmapEncoder encoder = CreateBitmapEncoder(Path.GetExtension(dialog.FileName));
                     encoder.Frames.Add(BitmapFrame.Create(ImagePreview.BitmapSource));
                     encoder.Save(stream);
                 }
@@ -71,6 +81,32 @@ namespace GBPalette
             convertedBitmap.EndInit();
 
             return convertedBitmap;
+        }
+
+        private static BitmapEncoder CreateBitmapEncoder(string extension)
+        {
+            return extension switch
+            {
+                ".png" => new PngBitmapEncoder(),
+                ".jpg" or ".jpeg" or ".jpe" or ".jfif" or ".exif" => new JpegBitmapEncoder(),
+                ".tiff" or ".tif" => new TiffBitmapEncoder(),
+                ".gif" => new GifBitmapEncoder(),
+                ".bmp" or ".dib" or ".rle" => new BmpBitmapEncoder(),
+                _ => throw new NotImplementedException()
+            };
+        }
+
+        private static string CreateDialogFilter()
+        {
+            StringBuilder filter = new();
+            foreach (KeyValuePair<string, string> pair in AllowedFileExtensions)
+            {
+                string value = pair.Value;
+                filter.Append(pair.Key);
+                filter.Append($" ({value})|{value}|");
+            }
+            filter.Remove(filter.Length - 1, 1);
+            return filter.ToString();
         }
     }
 }
